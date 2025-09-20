@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Indicator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kode+Mono:wght@400..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="input-box">
+            <input type="password" placeholder="Password" id="password">
+            <button type="submit"><img src="https://img.icons8.com/?size=100&id=85797&format=png&color=ffffff" alt="icon-sbm"></button>
+            <p id="message">Password is <span id="strength"></span></p>
+        </div>
+    </div>
+<script>
+    const password = document.getElementById("password");
+    const message = document.getElementById("message");
+    const strength = document.getElementById("strength");
+
+    password.addEventListener("input", () =>{
+        if(password.value.length > 0){
+            message.style.display = "block";
+        }else{
+            message.style.display = "none";
+        }
+        if(password.value.length < 4){
+            strength.textContent = "Weak";
+            password.style.borderColor = "#ff5925";
+            message.style.color = "#ff5925";
+        } else if(password.value.length >= 4 && password.value.length < 8){
+            strength.textContent = "Medium";
+            password.style.borderColor = "yellow";
+            message.style.color = "yellow";
+        } else if(password.value.length >= 8){
+            strength.textContent = "Strong";
+            password.style.borderColor = "#26d730";
+            message.style.color = "#26d730";
+        }
+    });
+
+</script>
+</body>
+</html>
